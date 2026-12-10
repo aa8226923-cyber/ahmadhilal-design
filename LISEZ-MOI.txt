@@ -1,0 +1,13 @@
+AHMAD HILAL DESIGN — Site principal (aperçu, ne remplace pas encore le site Google)
+
+ÉTAPES (GitHub, une seule fois) :
+1. github.com → bouton + → New repository
+2. Repository name : ahmadhilal-design — Public — NE PAS cocher README
+3. Create repository → uploading an existing file / Add file → Upload files
+4. Glisser TOUT le contenu de ce dossier : les 8 pages .html, robots.txt, sitemap.xml ET le dossier assets complet
+5. Commit message : main site v2 → Commit changes
+6. Settings → Pages → Source : Deploy from a branch → Branch : main / (root) → Save
+7. Après 1-2 minutes, l'aperçu est sur : https://aa8226923-cyber.github.io/ahmadhilal-design/
+
+IMPORTANT : ne pas ajouter de fichier CNAME maintenant. Le domaine officiel www.ahmadhilal-design.fr ne sera déplacé qu'après validation de l'aperçu.
+WhatsApp du site : +33 6 82 57 01 65 (repris du bouton du site Google actuel).
