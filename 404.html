@@ -113,7 +113,7 @@ footer a:hover{color:var(--gold2)}
 @media(max-width:560px){.g4,.g3,.g2,.steps,form .row{grid-template-columns:1fr}.svc{grid-template-columns:1fr}.svc img{width:76px;height:76px}nav.main{margin-left:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card{transition:none}}
 
-.lang-sel{background:#12294d;color:#fff;border:1.5px solid #7d92b5;border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;cursor:pointer}
+.lang-btns{display:inline-flex;gap:2px;background:#12294d;border:1.5px solid #7d92b5;border-radius:999px;padding:3px}.lang-btns button{background:transparent;color:#c9d4e8;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;letter-spacing:.4px;cursor:pointer;line-height:1}.lang-btns button:hover{color:#fff}.lang-btns button.active{background:var(--gold);color:#0a1931}.lang-btns button:focus-visible{outline:2px solid #fff;outline-offset:2px}@media(max-width:560px){.lang-btns button{padding:6px 10px}}
 .legal-banner{background:#fff7e0;border:1.5px solid var(--gold);border-radius:14px;padding:16px 20px;margin-bottom:22px;color:#4a3d08;font-size:15px}
 [dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
 [dir="rtl"] .wa-float{right:auto;left:18px}
@@ -133,7 +133,7 @@ footer a:hover{color:var(--gold2)}
 <nav class="main" aria-label="Navigation principale" data-i18n-aria="nav.aria">
 <a href="index.html" data-i18n="nav.home">Accueil</a><a href="services.html" data-i18n="nav.services">Services</a><a href="formules.html" data-i18n="nav.formules">Nos Formules</a><a href="realisations.html" data-i18n="nav.works">Réalisations</a><a href="contact.html" data-i18n="nav.contact">Contact</a>
 </nav>
-<select id="langSel" class="lang-sel" aria-label="Langue"></select>
+<div class="lang-btns" id="langBtns" role="group" aria-label="Langue" data-i18n-aria="lang.aria"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ar" aria-pressed="false">AR</button></div>
 </div></header>
 <main id="contenu">
 
@@ -177,20 +177,26 @@ var lang=detect();
 function t(k){var d=I18N[lang]||I18N.fr;return (d&&d[k]!=null)?d[k]:(I18N.fr[k]!=null?I18N.fr[k]:k);}
 window.__t=t;
 function setMeta(sel,attr,val){var el=document.querySelector(sel);if(el)el.setAttribute(attr,val);}
+function langHref(href){
+  if(!href||href.indexOf("__WA__")>-1)return null;
+  var hash="";var hi=href.indexOf("#");if(hi>-1){hash=href.slice(hi);href=href.slice(0,hi);}
+  var qi=href.indexOf("?");var base=(qi>-1)?href.slice(0,qi):href;
+  var isInternal=/^[a-z0-9-]+\.html$/i.test(base);
+  var isTool=/^https:\/\/(cv|logo)\.ahmadhilal-design\.fr\/?$/i.test(base);
+  if(!isInternal&&!isTool)return null;
+  var params=[];
+  if(qi>-1){href.slice(qi+1).split("&").forEach(function(p){if(p&&p.indexOf("lang=")!==0)params.push(p);});}
+  if(lang!=="fr")params.push("lang="+lang);
+  return base+(params.length?"?"+params.join("&"):"")+hash;
+}
 function rewriteLinks(){
-  var anchors=document.querySelectorAll("a[href]");
-  anchors.forEach(function(a){
-    var href=a.getAttribute("href")||"";
-    var isInternal=/^[a-z0-9-]+\.html(#.*)?$/i.test(href);
-    var isTool=/^https:\/\/(cv|logo)\.ahmadhilal-design\.fr\//.test(href);
-    if(!isInternal&&!isTool)return;
-    var hash="";var hi=href.indexOf("#");if(hi>-1){hash=href.slice(hi);href=href.slice(0,hi);}
-    var qi=href.indexOf("?");if(qi>-1)href=href.slice(0,qi);
-    if(lang!=="fr")href=href+"?lang="+lang;
-    a.setAttribute("href",href+hash);
+  document.querySelectorAll("a[href]").forEach(function(a){
+    var nh=langHref(a.getAttribute("href")||"");
+    if(nh!=null)a.setAttribute("href",nh);
   });
 }
 function apply(){
+  rewriteLinks();
   var html=document.documentElement;
   html.setAttribute("lang",lang);
   html.setAttribute("dir",lang==="ar"?"rtl":"ltr");
@@ -215,26 +221,42 @@ function apply(){
   });
   var banner=document.getElementById("legalBanner");
   if(banner)banner.style.display=(lang==="fr")?"none":"block";
-  var sel=document.getElementById("langSel");
-  if(sel){sel.value=lang;sel.setAttribute("aria-label",t("lang.aria"));}
-  rewriteLinks();
-}
-function initSelect(){
-  var sel=document.getElementById("langSel");if(!sel)return;
-  sel.innerHTML="";
-  LANGS.forEach(function(l){var o=document.createElement("option");o.value=l;o.textContent=NAMES[l];sel.appendChild(o);});
-  sel.addEventListener("change",function(){
-    lang=sel.value;
-    try{localStorage.setItem(LSKEY,lang);}catch(e){}
-    try{
-      var u=new URL(location.href);
-      if(lang==="fr")u.searchParams.delete("lang");else u.searchParams.set("lang",lang);
-      history.replaceState(null,"",u.toString());
-    }catch(e){}
-    apply();
+  document.querySelectorAll("#langBtns button[data-lang]").forEach(function(b){
+    var on=b.getAttribute("data-lang")===lang;
+    b.classList.toggle("active",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
   });
 }
-initSelect();
+function setLang(l){
+  if(LANGS.indexOf(l)<0)return;
+  lang=l;
+  rewriteLinks();
+  try{localStorage.setItem(LSKEY,lang);}catch(e){}
+  try{
+    var u=new URL(location.href);
+    if(lang==="fr")u.searchParams.delete("lang");else u.searchParams.set("lang",lang);
+    history.replaceState(null,"",u.toString());
+  }catch(e){}
+  apply();
+}
+function initLang(){
+  var box=document.getElementById("langBtns");
+  if(box){
+    box.addEventListener("click",function(e){
+      var b=e.target.closest?e.target.closest("button[data-lang]"):null;
+      if(!b)return;
+      setLang(b.getAttribute("data-lang"));
+    });
+  }
+  document.addEventListener("click",function(e){
+    var a=e.target.closest?e.target.closest("a[href]"):null;
+    if(!a)return;
+    var nh=langHref(a.getAttribute("href")||"");
+    if(nh!=null)a.setAttribute("href",nh);
+  },true);
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",rewriteLinks);
+}
+initLang();
 apply();
 })();
 </script>
