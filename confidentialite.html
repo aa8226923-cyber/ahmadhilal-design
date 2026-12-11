@@ -17,11 +17,16 @@
 <meta property="og:image" content="https://www.ahmadhilal-design.fr/assets/logo.png">
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a1931'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' font-weight='bold' fill='%23c9a227' text-anchor='middle'%3EAH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Inter:wght@400;600;700&family=Montserrat:wght@700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0a1931;--navy2:#12294d;--gold:#c9a227;--gold2:#e8c95a;--ink:#141a26;--mut:#5a6478;--bg:#f7f5ef;--card:#fff;--line:#e6e0d2}
+:root{--navy:#0a1931;--navy2:#12294d;--gold:#c9a227;--gold2:#e8c95a;--ink:#141a26;--mut:#5a6478;--bg:#f7f5ef;--card:#fff;--line:#e6e0d2;--font-head:'Montserrat','Segoe UI',Arial,Helvetica,sans-serif;--font-body:'Inter','Segoe UI',Arial,Helvetica,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+body{font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.6}
+h1,h2,h3,h4,.brand,.btn{font-family:var(--font-head)}
+h1{font-weight:800}h2{font-weight:800}h3,h4{font-weight:700}
 a{color:var(--navy2)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
 .skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#000;padding:8px 14px;z-index:99}
@@ -115,7 +120,10 @@ footer a:hover{color:var(--gold2)}
 
 .lang-btns{display:inline-flex;gap:2px;background:#12294d;border:1.5px solid #7d92b5;border-radius:999px;padding:3px}.lang-btns button{background:transparent;color:#c9d4e8;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;letter-spacing:.4px;cursor:pointer;line-height:1}.lang-btns button:hover{color:#fff}.lang-btns button.active{background:var(--gold);color:#0a1931}.lang-btns button:focus-visible{outline:2px solid #fff;outline-offset:2px}@media(max-width:560px){.lang-btns button{padding:6px 10px}}
 .legal-banner{background:#fff7e0;border:1.5px solid var(--gold);border-radius:14px;padding:16px 20px;margin-bottom:22px;color:#4a3d08;font-size:15px}
-[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[dir="rtl"]{--font-head:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;--font-body:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif}
+[dir="rtl"] body{font-family:var(--font-body);line-height:1.75}
+[dir="rtl"] .eyebrow,[dir="rtl"] .brand,[dir="rtl"] .brand small,[dir="rtl"] .lang-btns button{letter-spacing:0}
+[dir="rtl"] .eyebrow{text-transform:none}
 [dir="rtl"] .wa-float{right:auto;left:18px}
 [dir="rtl"] nav.main{margin-left:0;margin-right:auto}
 [dir="rtl"] .pack li,[dir="rtl"] .svc li{padding:5px 26px 5px 0}
