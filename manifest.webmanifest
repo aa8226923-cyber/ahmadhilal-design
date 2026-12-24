@@ -1,7 +1,7 @@
 {
   "name": "Ahmad Hilal Design",
   "short_name": "AH Design",
-  "description": "Studio de design graphique et de publicité à Boersch (67530), près de Strasbourg. Logos, identités visuelles, cartes de visite, flyers, brochures, menus et campagnes.",
+  "description": "Studio de design graphique et de publicité à Boersch, près de Strasbourg.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./",
@@ -10,10 +10,6 @@
   "orientation": "any",
   "background_color": "#f7f5ef",
   "theme_color": "#0a1931",
-  "categories": [
-    "business",
-    "design"
-  ],
   "icons": [
     {
       "src": "icon-192.png",
